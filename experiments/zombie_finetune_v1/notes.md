@@ -42,7 +42,17 @@ to 82.1%, FPR remained 0%.
 
 An independent CVAT task `test_40` (40 new images, two jobs, 7 prelabels) is
 complete and frozen: 24 positive / 16 negative, 24 boxes. Test labels are under
-`test_labels/`; SHA256 is recorded in `test_task.json`. Final GPU evaluation is
-pending because the host was unavailable.
+`test_labels/`; SHA256 is recorded in `test_task.json`.
+
+Independent test results:
+
+```text
+mAP50:        0.644 -> 0.809
+mAP50-95:     0.347 -> 0.341
+Frame Recall: 12.5% -> 75.0%
+FPR:          0% -> 0%
+Face recall:  15% -> 85%
+Random edge-positive recall: 0% -> 25%
+```
 
 See `docs/mob-radar-finetune-v1.md` and `docs/annotation-status.md`.

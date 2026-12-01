@@ -117,18 +117,55 @@ The Face job contains 20/20 positive frames. The Random job contains 4/20
 edge-visible Zombies; the other 16 frames are verified negatives. The test task
 is deliberately separate from Train/Val.
 
-The final old-vs-fine-tuned mAP evaluation is pending because the GPU host was
-unavailable when the test-view build was attempted.
+## Independent Test Results
+
+Both models were evaluated on the same frozen 40-image test set at `imgsz=320`.
+
+| Metric | Original Mob Radar | Fine-tuned v1 |
+|---|---:|---:|
+| Precision | 0.802 | **0.947** |
+| Recall (mAP box recall) | 0.506 | **0.792** |
+| mAP50 | 0.644 | **0.809** |
+| mAP50-95 | **0.347** | 0.341 |
+| Image-level Frame Recall | 12.5% | **75.0%** |
+| Image-level FPR | 0.0% | 0.0% |
+
+Per-group image-level recall:
+
+| Group | Original | Fine-tuned |
+|---|---:|---:|
+| Face | 15.0% (3/20) | **85.0% (17/20)** |
+| Random edge positives | 0.0% (0/4) | 25.0% (1/4) |
+| Random negatives FPR | 0.0% (0/16) | 0.0% (0/16) |
+
+Fine-tuned misses:
+
+```text
+face:   seed_6000_step_00060
+        seed_6002_step_00080
+        seed_6002_step_00090
+random: seed_7001_step_00030
+        seed_7001_step_00040
+        seed_7001_step_00060
+```
+
+The fine-tune clearly improves frame recall and mAP50, but mAP50-95 is
+essentially unchanged/slightly lower, and edge-visible random positives remain
+weak. The test set has only 16 negatives, so the 0% FPR estimate has a wide
+confidence interval.
 
 ## Decision
 
-The fine-tune is promising enough to continue to the independent test stage.
+The fine-tuned detector is a strong improvement over the zero-shot baseline for
+the main Face distribution, but **not yet a final detector**:
 
-Do **not** claim a final mAP improvement or 360° search improvement until:
+- Face image recall is 85%.
+- Random edge-positive recall is only 25%.
+- mAP50 improves from 0.644 to 0.809.
+- mAP50-95 remains at ~0.34.
 
-1. `test_40` is annotated and frozen.
-2. Original and fine-tuned weights are evaluated on the same test labels.
-3. Precision / mAP50 / mAP50-95 are reported.
-4. A small closed-loop smoke is run if the test metrics are acceptable.
+The next decision should be based on whether the closed-loop search can tolerate
+the remaining edge-positive misses. A small closed-loop smoke is reasonable, but
+do not claim a full 360° performance improvement yet.
 
 No VPT, HH1, HH2, or large 360° PPO evaluation was run in this step.
