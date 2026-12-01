@@ -150,20 +150,43 @@ Test label SHA256:
 1deb727ce49b36bb11b3d809314ac869791bed67c192526a821b93bf69e063a7
 ```
 
+## Independent Test result
+
+The frozen 40-image Test set was evaluated with both models:
+
+| Metric | Original | Fine-tuned |
+|---|---:|---:|
+| Precision | 0.802 | **0.947** |
+| mAP50 | 0.644 | **0.809** |
+| mAP50-95 | **0.347** | 0.341 |
+| Frame Recall | 12.5% | **75.0%** |
+| FPR | 0.0% | 0.0% |
+
+Per-group frame recall:
+
+```text
+Face:  15.0% -> 85.0%
+Random edge positives: 0.0% -> 25.0%
+```
+
+The fine-tune improves detection substantially, but the remaining misses are
+mostly edge-visible Random targets. The Test set has 16 negatives, so the FPR
+confidence interval is wide.
+
 ## Not done yet
 
-- Final old-vs-fine-tuned Precision/mAP comparison is not available yet.
-- The GPU host was unavailable when the test-view build was attempted, so the
-  final Test evaluation must be rerun when the host is back.
+- No closed-loop search smoke has been run with the fine-tuned checkpoint.
 - No 360° search performance evaluation has been run.
+- The remaining random/edge misses may need additional data or a larger test
+  set before a final detector decision.
 
 ## Next
 
-1. Restore the GPU host.
-2. Build `test_5cls` (class 3) and `test_1cls` (class 0) views from the frozen
-   test labels.
-3. Evaluate original and fine-tuned weights on the same Test set.
-4. If the test result is acceptable, run a small closed-loop search smoke.
+1. Decide whether the 85% Face / 25% edge-positive result is acceptable for a
+   small closed-loop smoke.
+2. If acceptable, run a limited random-spawn smoke using the fine-tuned
+   checkpoint.
+3. Do not report a full 360° win-rate improvement yet.
 
 See `docs/cvat-annotation-guide.md` for the annotation procedure and
 `docs/m3-mob-radar-zeroshot.md` for the zero-shot baseline.

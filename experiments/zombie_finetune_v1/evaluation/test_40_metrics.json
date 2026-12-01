@@ -1,0 +1,444 @@
+{
+  "original": {
+    "mAP": {
+      "precision": 0.8019350478015589,
+      "recall": 0.5064501593385295,
+      "map50": 0.644106240981241,
+      "map50_95": 0.34698459305031887
+    },
+    "image_level": {
+      "positive": 24,
+      "negative": 16,
+      "tp": 3,
+      "fp": 0,
+      "fn": 21,
+      "tn": 16,
+      "frame_recall": 0.125,
+      "false_positive_rate": 0.0,
+      "records": [
+        {
+          "image": "seed_6000_step_00020.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6000_step_00030.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6000_step_00040.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6000_step_00050.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6000_step_00060.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6001_step_00010.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6001_step_00020.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6001_step_00030.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6001_step_00040.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6001_step_00050.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6001_step_00060.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6002_step_00050.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6002_step_00060.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6002_step_00070.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6002_step_00080.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6002_step_00090.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6003_step_00010.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6003_step_00020.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6003_step_00030.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6003_step_00040.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_7000_step_00020.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00030.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00040.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00060.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00020.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00030.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00040.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00060.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00020.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00030.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00040.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00060.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00020.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00030.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00040.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00060.png",
+          "human": 0,
+          "pred": 0
+        }
+      ]
+    },
+    "weights": "/eaas/default/groups/mine_/home/share/minecombat_results/mob_radar_zeroshot_v1/models/mob_radar_best.pt"
+  },
+  "finetuned": {
+    "mAP": {
+      "precision": 0.946918023546883,
+      "recall": 0.7916666666666666,
+      "map50": 0.8093333333333332,
+      "map50_95": 0.34062130761395465
+    },
+    "image_level": {
+      "positive": 24,
+      "negative": 16,
+      "tp": 18,
+      "fp": 0,
+      "fn": 6,
+      "tn": 16,
+      "frame_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "records": [
+        {
+          "image": "seed_6000_step_00020.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6000_step_00030.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6000_step_00040.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6000_step_00050.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6000_step_00060.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6001_step_00010.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6001_step_00020.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6001_step_00030.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6001_step_00040.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6001_step_00050.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6001_step_00060.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6002_step_00050.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6002_step_00060.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6002_step_00070.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6002_step_00080.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6002_step_00090.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_6003_step_00010.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6003_step_00020.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6003_step_00030.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_6003_step_00040.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_7000_step_00020.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00030.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00040.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7000_step_00060.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00020.png",
+          "human": 1,
+          "pred": 1
+        },
+        {
+          "image": "seed_7001_step_00030.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00040.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7001_step_00060.png",
+          "human": 1,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00020.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00030.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00040.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7002_step_00060.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00020.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00030.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00040.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00050.png",
+          "human": 0,
+          "pred": 0
+        },
+        {
+          "image": "seed_7003_step_00060.png",
+          "human": 0,
+          "pred": 0
+        }
+      ]
+    },
+    "weights": "/eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/training/finetune_20ep/weights/best.pt"
+  }
+}

@@ -88,8 +88,8 @@ training.
 | Closed-loop search engineering | camera calibration and 9-step VisualSearchPolicy integration accepted; 560-frame search dataset delivered; detector fine-tune v1 complete |
 | Mob Radar zero-shot detector | YOLO26 Nano loads and integrates; 56.4% frame recall, 0% false positives on 80-image audit; case B, fine-tune needed |
 | Zombie detector annotation | first Train/Val batch complete: 40 images, 27 positives, 13 negatives; Train 32 / Val 8 by episode; Test task created |
-| Mob Radar fine-tune v1 | 20 epochs from Mob Radar; pilot audit recall 56.4% -> 82.1%, FPR 0%; independent test pending |
-| Independent detector test | `test_40` complete and frozen: 40 images, 24 positive / 16 negative; labels SHA256 recorded; GPU evaluation pending |
+| Mob Radar fine-tune v1 | 20 epochs; independent test mAP50 0.809 vs 0.644; frame recall 75.0% vs 12.5%; FPR 0% |
+| Independent detector test | `test_40` frozen: 40 images, 24 positive / 16 negative; Face recall 85%, random edge-positive recall 25% |
 | HH1 conditioned VPT | 10k engineering validation; tactics weak, 0% win |
 | HH2 high-level PPO | L1 and targeted L2 data flow validated; multi-update stability and L3 pending |
 | RQ2/RQ3 | not started |
@@ -108,10 +108,11 @@ training.
    batch is complete (40 images: 27 positive, 13 negative; 32 train / 8 val by
    episode). Fine-tune v1 is complete; on the pilot audit set recall improved
    from 56.4% to 82.1% with 0% false positives, but this audit is not an
-   independent test. `test_40` is now annotated and frozen (40 images,
-   24 positive / 16 negative). Build the 5-class and 1-class test views and
-   report the old-vs-fine-tuned Precision/mAP comparison when the GPU host is
-   available.
+   independent test. `test_40` is annotated and frozen (40 images,
+   24 positive / 16 negative). Independent test result: mAP50 improved from
+   0.644 to 0.809, frame recall from 12.5% to 75.0%, FPR 0%; Face recall is 85%,
+   but random edge-positive recall is only 25%. Decide whether this is
+   sufficient for a small closed-loop smoke; do not claim full 360° performance.
 3. Ask the team to accept the Stage-1a/1b split. If accepted, initialize HH1
    from the 2M visible-combat checkpoint and keep HH2 behavioral work gated on
    Stage-1b.

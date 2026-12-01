@@ -1,0 +1,23 @@
+evaluating original /eaas/default/groups/mine_/home/share/minecombat_results/mob_radar_zeroshot_v1/models/mob_radar_best.pt
+Ultralytics 8.4.215 🚀 Python-3.10.22 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 4090 D, 24083MiB)
+YOLO26n summary (fused): 120 layers, 2,375,811 parameters, 0 gradients, 5.3 GFLOPs
+WARNING ⚠️ [34m[1mval: [0mSlow image access detected (ping: 0.8±0.1 ms, read: 26.3±5.3 MB/s, size: 25.6 KB). Use local storage instead of remote/mounted storage for better performance. See https://docs.ultralytics.com/guides/model-training-tips
+[K[34m[1mval: [0mScanning /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/test_40/test_5cls/labels... 40 images, 16 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 40/40 1.4Kit/s 0.0s
+[34m[1mval: [0mNew cache created: /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/test_40/test_5cls/labels.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.6s/it 0.8s<10.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 5.6it/s 0.9s
+                   all         40         24      0.802      0.506      0.644      0.347
+Speed: 0.2ms preprocess, 5.2ms inference, 0.0ms loss, 3.1ms postprocess per image
+original {'precision': 0.8019350478015589, 'recall': 0.5064501593385295, 'map50': 0.644106240981241, 'map50_95': 0.34698459305031887}
+original {'positive': 24, 'negative': 16, 'tp': 3, 'fp': 0, 'fn': 21, 'tn': 16, 'frame_recall': 0.125, 'false_positive_rate': 0.0}
+evaluating finetuned /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/training/finetune_20ep/weights/best.pt
+Ultralytics 8.4.215 🚀 Python-3.10.22 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 4090 D, 24083MiB)
+YOLO26n summary (fused): 120 layers, 2,375,031 parameters, 0 gradients, 5.3 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 116.0±13.4 MB/s, size: 29.4 KB)
+[K[34m[1mval: [0mScanning /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/test_40/test_1cls/labels... 40 images, 16 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 40/40 1.8Kit/s 0.0s
+[34m[1mval: [0mNew cache created: /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/test_40/test_1cls/labels.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 1.0it/s 0.3s<3.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 12.6it/s 0.4s
+                   all         40         24      0.947      0.792      0.809      0.341
+Speed: 0.1ms preprocess, 1.2ms inference, 0.0ms loss, 0.3ms postprocess per image
+finetuned {'precision': 0.946918023546883, 'recall': 0.7916666666666666, 'map50': 0.8093333333333332, 'map50_95': 0.34062130761395465}
+finetuned {'positive': 24, 'negative': 16, 'tp': 18, 'fp': 0, 'fn': 6, 'tn': 16, 'frame_recall': 0.75, 'false_positive_rate': 0.0}
+saved /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/evaluation/test_40/metrics.json

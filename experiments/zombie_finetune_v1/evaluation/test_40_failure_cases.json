@@ -1,0 +1,39 @@
+{
+  "original": {
+    "misses": [
+      "seed_6000_step_00020.png",
+      "seed_6000_step_00050.png",
+      "seed_6000_step_00060.png",
+      "seed_6001_step_00010.png",
+      "seed_6001_step_00020.png",
+      "seed_6001_step_00030.png",
+      "seed_6001_step_00040.png",
+      "seed_6001_step_00050.png",
+      "seed_6001_step_00060.png",
+      "seed_6002_step_00050.png",
+      "seed_6002_step_00060.png",
+      "seed_6002_step_00070.png",
+      "seed_6002_step_00080.png",
+      "seed_6002_step_00090.png",
+      "seed_6003_step_00010.png",
+      "seed_6003_step_00020.png",
+      "seed_6003_step_00030.png",
+      "seed_7001_step_00020.png",
+      "seed_7001_step_00030.png",
+      "seed_7001_step_00040.png",
+      "seed_7001_step_00060.png"
+    ],
+    "false_positives": []
+  },
+  "finetuned": {
+    "misses": [
+      "seed_6000_step_00060.png",
+      "seed_6002_step_00080.png",
+      "seed_6002_step_00090.png",
+      "seed_7001_step_00030.png",
+      "seed_7001_step_00040.png",
+      "seed_7001_step_00060.png"
+    ],
+    "false_positives": []
+  }
+}
