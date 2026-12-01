@@ -126,22 +126,43 @@ A separate CVAT task was created for 40 new images from unseen episodes:
 Task: test_40
 Task ID: 2796389
 Jobs: 4772812 (frame 0–19), 4772813 (frame 20–39)
-Images: 20 Face positives + 20 Random negatives
+Images: 40
 Prelabels: 7
-Status: awaiting annotation
+Status: completed
+```
+
+Final Test composition after annotation:
+
+```text
+Positive: 24
+Negative: 16
+Boxes:    24
+Tracks:   0
+```
+
+The Face job has 20/20 positive frames. The Random job has 4/20 frames with
+edge-visible Zombies; the other 16 are verified negatives. The Test labels were
+exported and frozen under `experiments/zombie_finetune_v1/test_labels/`.
+
+Test label SHA256:
+
+```text
+1deb727ce49b36bb11b3d809314ac869791bed67c192526a821b93bf69e063a7
 ```
 
 ## Not done yet
 
-- The independent Test task is not annotated or frozen.
-- Final old-vs-fine-tuned Precision/mAP comparison is not available.
+- Final old-vs-fine-tuned Precision/mAP comparison is not available yet.
+- The GPU host was unavailable when the test-view build was attempted, so the
+  final Test evaluation must be rerun when the host is back.
 - No 360° search performance evaluation has been run.
 
 ## Next
 
-1. Assign and annotate the two `test_40` jobs.
-2. Freeze the Test labels.
-3. Evaluate original vs fine-tuned weights on the same Test set.
+1. Restore the GPU host.
+2. Build `test_5cls` (class 3) and `test_1cls` (class 0) views from the frozen
+   test labels.
+3. Evaluate original and fine-tuned weights on the same Test set.
 4. If the test result is acceptable, run a small closed-loop search smoke.
 
 See `docs/cvat-annotation-guide.md` for the annotation procedure and

@@ -273,14 +273,14 @@ Project:      MineCombat Zombie Detection
     Job A: frame 0–14  （15 张）
     Job B: frame 15–29 （15 张）
 
-独立测试标注（待完成）:
+独立测试标注（已完成）:
   Task: test_40
     Job C: frame 0–19  （20 张）
     Job D: frame 20–39 （20 张）
 ```
 
 **Train/Val 与 Test 不能混在同一个 Job。**
-每个标注人员只处理分配给自己的 Job；Test 标注完成并冻结后，不再修改。
+每个标注人员只处理分配给自己的 Job；Test 标签已冻结，不再修改。
 
 标注完成状态：
 
@@ -293,11 +293,13 @@ Bounding Box:   27
 Train: 32 张（23 正 / 9 负）
 Val:    8 张（4 正 / 4 负）
 
-Test:  40 张，尚未标注
+Test:  40 张（24 正 / 16 负）
+Test labels SHA256:
+1deb727ce49b36bb11b3d809314ac869791bed67c192526a821b93bf69e063a7
 ```
 
-Train/Val 已按 Episode 划分并完成 QA。  
-Test Task 已创建，但还没分配/完成；Test 标签冻结后才能做最终 mAP 对比。
+Train/Val 与 Test 已按 Episode 隔离；Test 标签已冻结，下一步做最终
+old-vs-fine-tuned mAP 对比。
 
 ---
 

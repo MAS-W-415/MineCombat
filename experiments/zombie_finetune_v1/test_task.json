@@ -15,5 +15,11 @@
     ]
   ],
   "images": 40,
-  "prelabels": 7
+  "prelabels": 7,
+  "status": "completed",
+  "positive": 24,
+  "negative": 16,
+  "boxes": 24,
+  "labels_sha256": "1deb727ce49b36bb11b3d809314ac869791bed67c192526a821b93bf69e063a7",
+  "labels_dir": "test_labels"
 }

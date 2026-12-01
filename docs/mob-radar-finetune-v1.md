@@ -102,17 +102,23 @@ A separate CVAT task was created with 40 new images from unseen episodes:
 Task: test_40
 Task ID: 2796389
 Images: 40
-  Face positives: 20
-  Random negatives: 20
 Jobs: 2
   Job 4772812: frame 0–19
   Job 4772813: frame 20–39
 Prelabels: 7
-Status: awaiting annotation
+Status: completed and frozen
+
+Final composition: 24 positive / 16 negative, 24 boxes
+Labels SHA256:
+1deb727ce49b36bb11b3d809314ac869791bed67c192526a821b93bf69e063a7
 ```
 
-The test task is under `MineCombat` and is deliberately separate from Train/Val.
-Test labels must be completed and frozen before the final comparison.
+The Face job contains 20/20 positive frames. The Random job contains 4/20
+edge-visible Zombies; the other 16 frames are verified negatives. The test task
+is deliberately separate from Train/Val.
+
+The final old-vs-fine-tuned mAP evaluation is pending because the GPU host was
+unavailable when the test-view build was attempted.
 
 ## Decision
 
