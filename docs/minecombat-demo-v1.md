@@ -1,7 +1,8 @@
 # MineCombat Closed-Loop Visual Search Demo v1
 
-Status: **local native-60fps showcase video delivered** (not a new evaluation
-gate; official statistics remain the remote Stage-1b 3×50 report).
+Status: **local native-60fps showcase video delivered (post-kill corrected)** —
+not a new evaluation gate; official statistics remain the remote Stage-1b 3×50
+report.
 
 ## Deliverable
 
@@ -9,11 +10,11 @@ Team shared directory:
 
 ```text
 /eaas/default/groups/mine_/home/share/minecombat_results/demo_v1/
-├── minecombat_closed_loop_demo_v1.mp4        1920×1080, 60 FPS, H.264, 25.48 s, 41 MB
-├── minecombat_closed_loop_demo_v1_720p.mp4   1280×720, 60 FPS copy, 14 MB
+├── minecombat_closed_loop_demo_v1.mp4        1920×1080, 60 FPS, H.264, 26.83 s, 43 MB
+├── minecombat_closed_loop_demo_v1_720p.mp4   1280×720, 60 FPS copy, 15 MB
 ├── poster.png
 ├── contact_sheet.jpg
-├── metadata.json                             per-episode traces, fps stats, hashes
+├── metadata.json                             per-episode traces, post-kill evidence, hashes
 ├── README.md
 ├── SHA256SUMS.txt
 └── raw/
@@ -25,40 +26,69 @@ Team shared directory:
 Main video SHA256:
 
 ```text
-ceb7cace69f0fb125cadf7a961711d832f03399bc85a5cee5d06eb55cb19dc0c
+4e67d638f80344a862b62490cded15c5cc6b6744c47ce5b2b48e40bb6527bb9f
 ```
 
 No video, model weights, or large images were committed to Git.
+
+## Post-kill correction (why v1 was re-recorded)
+
+The first cut of `demo_v1` showed the `TARGET ELIMINATED` badge over a
+still-standing zombie: `evaluate()` breaks immediately when the success event is
+registered, and Malmo/Minecraft only advances ticks/rendering while
+`env.step()` is called, so the game froze before the death animation played.
+
+The corrected recording keeps `x11grab` running and executes **45 extra no-op
+steps** (`env.step(env.noop_action())`) after the official episode outcome is
+already recorded. The video now visibly shows the real kill: the zombie turns
+red, falls, disappears in white death smoke, and the `Monster Hunter`
+advancement appears. The WIN badge appears only after the death animation has
+started and explicitly shows `kill_entity(zombie) +1`.
+
+Post-roll info logged during recording:
+
+| Seed | kill_entity | combat_kills | Player HP after kill | time_since_death (first→last post step) |
+|---:|---|---:|---:|---|
+| 39 | `{"zombie": 1}` | 1.0 | 2 | 309 → 353 |
+| 28 | `{"zombie": 1}` | 1.0 | 11 | 284 → 328 |
+| 6 | `{"zombie": 1}` | 1.0 | 17 | 248 → 292 |
+
+The win condition is `kill_entity["zombie"]` increasing by at least 1 while
+player HP stays above 0 (`CombatEpisodeCallback`); it is not a damage threshold
+or timeout. The post-roll steps are presentation-only and do not affect any
+official evaluation metric.
 
 ## What the video contains
 
 - Title card with the system identity:
   `2M VPT + Fine-tuned Mob Radar + Closed-loop Search Controller`.
-- **3 representative successful episodes** played in real time at native 60 FPS:
-  - Episode 1: Seed 39 — 191 steps
-  - Episode 2: Seed 28 — 218 steps
-  - Episode 3: Seed 6 — 224 steps
+- **3 representative successful episodes** played in real time at native 60 FPS,
+  each including the visible zombie death animation:
+  - Episode 1: Seed 39 — 252 steps
+  - Episode 2: Seed 28 — 227 steps
+  - Episode 3: Seed 6 — 191 steps
 - Per-step overlays driven by the recorded trace:
   - live `SEARCH / ALIGN / COMBAT` mode and step counter;
   - green detector box with confidence;
   - bottom timeline of true per-step mode segments with a moving playhead;
-  - `TARGET ELIMINATED` badge after the success outcome is registered.
+  - `TARGET ELIMINATED / WIN` badge after the death animation starts, with
+    `kill_entity(zombie) +1` confirmation.
 - Result card with the official Stage-1b 3×50 metrics:
   win rate 64.7% (range 64–66%), death rate 35.3%, timeout 0%, detection
   episode rate 100%, mean first detection 23.11 steps, search/align/combat
   23.0% / 9.3% / 67.7%, reacquisitions ≈ 13.45/episode, mean HP lost 13.48,
-  and the explicit pure Flat PPO random baseline of 10%.
+  the win definition, and the explicit pure Flat PPO random baseline of 10%.
 
 Local demo rerun details (not part of the official 3×50 statistics):
 
-| Video | Seed | Local outcome | Steps | Search | Align | Combat | Detected | First det. | Reacq. | HP lost | Clip duration |
+| Video | Seed | Local outcome | Steps | Search | Align | Combat | Detected | First det. | Reacq. | HP lost | HP after kill |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 39 | success | 191 | 13 | 14 | 164 | 162 | 9 | 10 | 12 | 4.30 s |
-| 2 | 28 | success | 218 | 36 | 21 | 161 | 147 | 9 | 24 | 15 | 4.65 s |
-| 3 | 6 | success | 224 | 40 | 10 | 174 | 171 | 5 | 9 | 9 | 5.13 s |
+| 1 | 39 | success | 252 | 51 | 41 | 160 | 183 | 9 | 11 | 18 | 2 |
+| 2 | 28 | success | 227 | 50 | 12 | 165 | 129 | 10 | 32 | 9 | 11 |
+| 3 | 6 | success | 191 | 9 | 6 | 176 | 166 | 5 | 10 | 3 | 17 |
 
-Additional local attempts that died (for example seeds 14, 21, 46) were not
-included in the main showcase video.
+Additional local attempts can die due to simulation timing nondeterminism and
+were not included in the main showcase video.
 
 ## Why local recording was needed
 
@@ -85,7 +115,7 @@ MineStudio mcprec-6.13.jar
 - **No motion interpolation / frame insertion**: the 60 FPS video comes from
   real 60 FPS hardware-rendered game frames.
 - Measured over the 3 displayed episodes, changed frames in the native
-  640×360 gameplay region averaged ~55–56 updates/s at 60 FPS capture.
+  640×360 gameplay region averaged ~53–57 updates/s at 60 FPS capture.
 - Recording scripts and trace data were local temporary tooling; final
   artifacts and metadata are on shared storage.
 
