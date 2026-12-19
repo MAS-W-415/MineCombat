@@ -173,20 +173,43 @@ The fine-tune improves detection substantially, but the remaining misses are
 mostly edge-visible Random targets. The Test set has 16 negatives, so the FPR
 confidence interval is wide.
 
+## Closed-loop search smoke
+
+A 1-episode 100-step plumbing smoke and a 5-episode 600-step random 360° smoke
+were run with the 2M VPT checkpoint and the fine-tuned detector.
+
+```text
+5-episode smoke:
+  win rate:                  60% (3/5)
+  death rate:                40% (2/5)
+  timeout rate:               0%
+  model_detection_episode_rate: 100%
+  mean_first_detection_step:  23.4
+  search/align/combat rate:   25.1% / 11.5% / 63.4%
+  total reacquisitions:       102
+```
+
+All episodes detected the Zombie and entered ALIGN and COMBAT. No crash, OOM,
+or leftover engine process. `reacquisitions=102` indicates detection/state
+churn that should be inspected before scaling.
+
+The 5-episode result is an engineering smoke, not a Stage-1b gate and not
+directly comparable to the 2M 3×50 random baseline (10%).
+
+See `docs/closed-loop-search-smoke-v1.md` for the full report.
+
 ## Not done yet
 
-- No closed-loop search smoke has been run with the fine-tuned checkpoint.
-- No 360° search performance evaluation has been run.
-- The remaining random/edge misses may need additional data or a larger test
-  set before a final detector decision.
+- No 20-seed triage or 3×50 Stage-1b gate has been run with the fine-tuned
+  detector.
+- Reacquisition behavior has not been diagnosed.
+- The remaining random/edge misses may need additional data or detector v2.
 
 ## Next
 
-1. Decide whether the 85% Face / 25% edge-positive result is acceptable for a
-   small closed-loop smoke.
-2. If acceptable, run a limited random-spawn smoke using the fine-tuned
-   checkpoint.
-3. Do not report a full 360° win-rate improvement yet.
+1. Run a larger 20-seed triage (or 3×50 if triage is clean).
+2. Inspect reacquisition/flicker behavior and edge-positive misses.
+3. Do not report a full 360° win-rate improvement from the 5-episode smoke.
 
 See `docs/cvat-annotation-guide.md` for the annotation procedure and
 `docs/m3-mob-radar-zeroshot.md` for the zero-shot baseline.

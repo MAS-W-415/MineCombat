@@ -55,4 +55,21 @@ Face recall:  15% -> 85%
 Random edge-positive recall: 0% -> 25%
 ```
 
-See `docs/mob-radar-finetune-v1.md` and `docs/annotation-status.md`.
+## Closed-loop smoke v1
+
+2M VPT + fine-tuned detector, `configs/env/zombie_stage1.yaml`, seeds 8000–8004:
+
+```text
+1-episode plumbing: 100 steps, detection at step 13, no errors
+5-episode smoke:    3/5 wins, 2/5 deaths, 0 timeouts
+                    model_detection_episode_rate = 1.0
+                    mean_first_detection_step = 23.4
+                    search/align/combat = 25.1% / 11.5% / 63.4%
+                    total_reacquisitions = 102
+```
+
+High reacquisition count still needs analysis before the formal gate.
+Artifacts: `closed_loop_smoke/`.
+
+See `docs/mob-radar-finetune-v1.md`, `docs/closed-loop-search-smoke-v1.md`, and
+`docs/annotation-status.md`.

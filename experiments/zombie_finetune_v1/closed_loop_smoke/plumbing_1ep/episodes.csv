@@ -1,0 +1,2 @@
+seed,win,death,timeout,steps,hp_lost,damage_dealt,time_to_kill,reward,outcome,spawn_distance,spawn_angle
+8000,False,False,True,100,3.0,4.9,,-0.2100000000000002,eval_limit,7.387148382382994,141.27826594867057

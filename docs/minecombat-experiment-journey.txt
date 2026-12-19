@@ -1,0 +1,708 @@
+MineCombat 实验心路历程与术语说明
+保存日期：2026-12-15
+截至 2026-12-15，远程 main 为 91b7e19，本地与 GitHub 已同步。
+
+
+============================================================
+一、最初目标：从 Minecraft 战斗到末影龙
+============================================================
+
+【最初想做什么】
+
+MineCombat 的长期目标是：
+
+    让智能体通过 Minecraft 原生键鼠动作，从单僵尸战斗逐步扩展到骷髅、
+    苦力怕、混合敌人，最终挑战末影龙。
+
+这是一个“课程学习（Curriculum Learning）”问题，而不是一开始就直接训练
+末影龙。课程顺序是：
+
+    僵尸 → 骷髅 → 苦力怕/混合敌人 → 末影龙
+
+【三个研究问题】
+
+RQ1：Flat VPT + PPO 能否学会僵尸战斗？
+     状态：进行中；Stage-1a 通过，Stage-1b 未通过。
+
+RQ2：僵尸技能能否迁移到骷髅？
+     状态：未开始。
+
+RQ3：高层 Harness 能否提升末影龙长程战斗？
+     状态：未开始。
+
+【项目阶段命名】
+
+M0：环境打通
+M1：僵尸竞技场
+M2：基线与指标
+M3：首次 PPO 与 Stage-1 gate
+M4：骷髅、苦力怕、末影龙课程扩展
+HH0–HH4：Harness 实现阶段
+
+【最初方法：Flat VPT + PPO】
+
+核心思路：
+
+    128×128 RGB 画面
+        ↓
+    VPT 1x 预训练视觉策略
+        ↓
+    PPO 微调
+        ↓
+    Minecraft 原生动作：视角、移动、攻击、跳跃、冲刺
+
+基础概念：
+
+- Minecraft：实验环境。
+- MineStudio：把 Minecraft、数据、VPT 和在线 RL 串起来的框架。
+- MineRL / Project Malmo：MineStudio 下方连接的 Minecraft 模拟器和
+  Java 环境。
+- VPT（Video PreTraining）：OpenAI 的 Minecraft 视频预训练视觉策略
+  模型，先看大量视频学会视觉控制。
+- VPT 1x：VPT 的一个基础模型版本，不是“1 倍速度”。
+- Policy（策略）：根据当前画面和记忆决定下一步动作的模型。
+- Agent（智能体）：执行策略的智能体。
+- Observation（观测）：环境给智能体的输入，本项目主要是 128×128 RGB
+  图像。
+- Action（动作）：智能体输出的 Minecraft 原生键鼠动作。
+- Reward（奖励）：每一步给智能体的训练信号。
+- Episode（一局）：从 reset 到击杀/死亡/超时的一次完整游戏过程。
+- Step（步）：环境的一个 tick，20 Hz 下 600 步约等于 30 秒。
+- PPO（Proximal Policy Optimization）：一种强化学习算法，用策略梯度
+  更新模型，同时限制每次更新幅度。
+- Fine-tune（微调）：在已有模型权重上继续训练，而不是从随机初始化开始。
+- Zero-shot（零样本）：不训练，直接用已有模型测试。
+- Foundation model（基础模型）：在大规模数据上预训练、可以迁移到
+  下游任务的模型。
+- Ray：并行训练时的分布式调度框架；搜索工程验收和 smoke 不需要 Ray。
+- W&B（Weights & Biases）：训练曲线和实验记录平台。
+- CUDA / GPU：用 NVIDIA GPU 做深度学习推理和训练。
+- Xvfb：没有真实显示器时，给 Minecraft 提供虚拟显示环境。
+- venv：Python 独立虚拟环境，避免升级项目主环境。
+
+
+============================================================
+二、M0–M2：先把环境和基线跑通
+============================================================
+
+【M0：环境打通】
+
+目标是确认：
+
+- Minecraft 能稳定 reset；
+- 能输出 128×128 RGB；
+- 能加载 VPT；
+- 能记录 FPS、显存、动作和 episode 数据；
+- 在 Linux + JDK 8 + Xvfb 环境下可复现。
+
+【M1：僵尸竞技场】
+
+M1 把 Minecraft 改装成可重复的僵尸战斗实验：
+
+- 一个僵尸；
+- 固定/随机出生距离和角度；
+- 玩家持剑、穿盔甲；
+- 关闭自然刷怪；
+- 记录血量、伤害、击杀、死亡、超时；
+- 支持动作 mask、随机出生、reset 等回调。
+
+关键概念：
+
+- Reset：重新开始一局。
+- Callback：MineStudio 提供的生命周期钩子，在 reset、step、奖励结算时
+  插入自定义逻辑。
+- Action mask：屏蔽某些动作，例如屏蔽背包操作，防止模型学到无意义动作。
+- Inventory mask：针对背包/物品栏动作的 mask，不是屏蔽攻击。
+- HP：生命值。
+- HUD：画面上的血量、物品栏、准星等游戏界面。
+- Deterministic：评测时让策略输出确定动作，而不是随机采样。
+- Seed：随机种子，用来固定出生位置、角度、环境随机性。
+- Terminal（终止）：任务结束，例如击杀或死亡。
+- Truncated（截断）：达到最大步数但任务没有自然结束，例如 600 步
+  timeout。
+
+【M2：基线和指标】
+
+M2 做了两类基线：
+
+1. Random policy（随机策略）：随机动作。
+   结果：0% 胜率，96% 死亡率。
+   作用：证明环境和指标没有明显问题。
+
+2. Zero-shot VPT：不微调，直接使用 VPT 1x。
+   结果：2% 胜率，28% 死亡率。
+   作用：衡量预训练模型的原始能力。
+
+评估指标包括：
+
+- Win rate（胜率）：击杀僵尸的局数比例。
+- Death rate（死亡率）：玩家死亡比例。
+- Timeout rate（超时率）：达到步数上限比例。
+- Stuck rate（卡住率）：超时且没有造成伤害的比例。
+- Mean HP lost：平均掉血。
+- Time-to-kill（TTK）：平均击杀时间。
+- Damage ratio（伤害比）：造成伤害 / 承受伤害。
+- Episode reward：每局总奖励。
+
+M2 证明：环境能跑、指标能算、VPT 有一点点先验能力，但需要 PPO 微调。
+
+
+============================================================
+三、M3：Flat PPO 的探索、瓶颈和课程学习
+============================================================
+
+【初始奖励设计】
+
+最初奖励是稠密奖励：
+
+    r_t = 0.01 * Δdamage_dealt
+        - 0.2 * Δhp_lost
+        - 0.001
+        + 10 * kill
+        - 5 * death
+
+其中 damage_dealt 以 0.1 HP 为单位。
+
+- Dense reward（稠密奖励）：每一步都给信号，而不是只在击杀时给分。
+- Reward shaping（奖励塑形）：人为加入攻击、受伤、时间等中间项，
+  帮助模型学习。
+- Reward clipping（奖励裁剪）：把总奖励限制在区间内，防止数值过大。
+- Reward breakdown（奖励分解）：把 kill、damage、hp、time 等分量
+  拆开看，判断模型为什么得分。
+
+【遇到的第一个问题：模型不会按攻击键】
+
+在静止靶和基础 PPO 阶段，出现：
+
+- 很少有伤害；
+- 攻击键按下率低于 1%；
+- 模型不会主动发现“攻击”这个动作。
+
+【我们做的探索】
+
+1. 加强进攻奖励
+
+尝试增加攻击/伤害相关的 reward shaping。
+
+结果：
+
+- 有伤害的局数有改善；
+- 但击杀仍不稳定；
+- 单纯加强奖励不能解决动作发现问题。
+
+这属于一次 Ablation（消融实验）：只改变一个因素，观察结果。
+
+2. Action mask / Inventory mask
+
+屏蔽背包等无关动作后：
+
+- 首次出现可复现击杀；
+- 静止靶胜率提升；
+- 说明动作空间里有太多无关动作，模型容易浪费探索。
+
+3. 静止靶课程
+
+先让目标不动，降低难度，让模型先学会“接近 + 攻击”。
+
+- 静止靶从 0 击杀逐步提升；
+- 说明课程学习有效。
+
+4. Warm-start
+
+- Warm-start（热启动）：从已有 checkpoint 初始化，而不是每次从 VPT
+  重新开始。
+- 静止靶/简单课程上的 warm-start 明显比从零跑好。
+
+5. 角度课程
+
+逐步加入 ±30°、±60°、±90°、±180° 目标。
+
+结果很关键：
+
+- 小角度训练可以提升 easy 和部分角度任务；
+- 放到 ±60° 时，easy 提升但 ±60° 崩掉；
+- 模型没有“方向线索”，不会主动转向目标。
+
+6. Camera entropy
+
+尝试增加相机动作的熵，鼓励相机多探索。
+
+- Entropy（熵）：策略输出分布的随机性；熵高表示更爱尝试不同动作。
+- 结果：相机熵没有解决问题。
+- 说明瓶颈不是“相机探索不足”，而是没有目标方向信息。
+
+【从 100K 到 1M 到 2M】
+
+训练分为几个阶段：
+
+- 100K：有微弱学习信号，但打不过随机/简单任务；
+- 1M：可见战斗明显提升；
+- 2M：可见战斗最好，但随机 360° 搜索反而下降。
+
+更正式的评估使用 3×50 协议：
+
+    同一个 checkpoint，跑 3 次独立评估，每次 50 个 seed，再取均值和范围。
+
+原因是我们发现 Minecraft 僵尸 AI 跨局不会完全重置，同一 checkpoint
+不同评估跑出 10%–24% 的方差。
+
+- Seed：固定随机分布。
+- 3×50：3 次 × 50 seed；任何 gate 结论必须用 3×50。
+- Triage（初筛）：20 seed 只用于快速看趋势，不用于最终结论。
+
+最终关键结果：
+
+    任务                      1M       2M
+    -------------------------------------
+    easy 3–4 格               72%      90%
+    ±30°                      52%      64%
+    距离 + ±30° 组合          40.7%    62%
+    随机 360°                 22.7%    10%
+
+【心路上的关键转折】
+
+到此我们意识到：
+
+    Flat PPO 已经能打“看得见的战斗”，但不会在 360° 随机场景里搜索目标。
+
+所以 Stage-1 gate 拆成：
+
+- Stage-1a：可见战斗 — 通过（2M：easy 90%、±30° 64%、组合 62%）。
+- Stage-1b：360° 随机搜索 — 未通过（2M random 10%）。
+
+同时冻结了：
+
+- 2M checkpoint：最好的可见战斗策略；
+- 1M checkpoint：random 相对更好，但不能作为可见战斗主力。
+
+2M checkpoint 路径：
+
+    experiments/flat_1m_cont_mixed_angle30_4090d/checkpoints/2026-11-06_11-45-28/20/
+
+这里 2M 指总训练步数约 2.048M，不是模型参数量。
+
+
+============================================================
+四、Stage-1b：搜索问题的探索
+============================================================
+
+【1. Face 诊断：先看“看见后能不能打”】
+
+我们做了 random_face 配置：
+
+- 出生距离仍然随机、角度仍然 360°；
+- 但 reset 时让玩家正面对着僵尸；
+- 这样把“搜索”去掉，只看“看见后能不能打”。
+
+结果：
+
+- 2M 的 random_face 约 36%；
+- face 课程训练后提升到 52%；
+- 但无 face 的 random 仍然 10%。
+
+结论：
+
+    搜索问题不能靠“让玩家始终面对目标”解决。Face 课程只提升已知方向时
+    的战斗，不能迁移到真正的 360° 搜索。
+
+- Face spawn：出生时面对目标。
+- Face curriculum：把 face 场景加入训练课程。
+- Domain / distribution shift（分布偏移）：训练分布和测试分布不一致。
+
+【2. Scan-at-reset：固定 360° 扫视】
+
+尝试让玩家在 reset 时固定执行 360° 相机扫视。
+
+- Open-loop（开环）：不根据看到什么调整动作。
+- Scan-at-reset：出生固定时间扫一圈。
+
+结果：
+
+- 0% 胜率；
+- 54% timeout；
+- 被否决。
+
+这是项目里一次重要的 Negative result（负结果）：
+
+    没有视觉反馈的固定扫视不能解决问题。搜索必须闭环使用检测结果，
+    而不是固定转圈。
+
+【3. 建立闭环搜索工程】
+
+因此建立 Closed-loop Search：
+
+    RGB 画面
+       ↓
+    目标检测器
+       ↓
+    TargetDetection(center_x, confidence)
+       ↓
+    ClosedLoopSearchController
+       ├── SEARCH
+       ├── ALIGN
+       └── COMBAT
+       ↓
+    相机动作 / VPT 战斗
+
+关键名词：
+
+- Closed-loop（闭环）：当前动作会影响下一帧观测，系统根据反馈持续调整。
+- Open-loop（开环）：不根据观测反馈调整，例如固定扫视。
+- TargetDetection：检测器的标准输出，包含 center_x ∈ [-1, 1] 和
+  confidence ∈ [0, 1]。
+- center_x：目标在画面中的水平位置；负数在左，正数在右。
+- Confidence：检测置信度。
+- SEARCH：没有目标时，相机左右扫描。
+- ALIGN：看到目标但不在中心，按 center_x 比例转向目标。
+- COMBAT：目标在中心，交给 VPT 战斗策略。
+- Grace steps：刚丢失目标时，允许短暂保持 COMBAT，不立刻切回 SEARCH。
+- Reacquisition：目标丢失后重新被检测到。
+- Scan / sweep：左右扫描及反向扫视。
+- Yaw / pitch：水平旋转 / 垂直俯仰。
+- Yaw sign (yaw_sign)：相机转向约定。本项目通过真实截图标定为 yaw_sign=1。
+- Camera quantization：相机动作离散化，例如请求 8° 实际落到 10° 的
+  相机 bin，这是环境的正常行为。
+- SearchTracePolicy：记录搜索过程，包括每个 episode 的 search/align/combat
+  步数、首次检测步、reacquisition 等。
+- VisualSearchPolicy：把检测器、搜索控制器、相机动作和 VPT 组合起来。
+- CameraActionAdapter：把连续 yaw 角度转换成 MineStudio 的离散相机动作。
+
+搜索工程验收用脚本化检测序列完成了 9 步状态验证：
+
+    search → align → combat → combat → combat
+           → search → align → combat → combat
+
+并验证：
+
+- yaw_sign=1
+- SEARCH/ALIGN 不调用 VPT
+- 重新进入 COMBAT 时 VPT memory 重置
+- SearchTrace 正常记录
+- 无 OOM、无 Minecraft 崩溃
+
+但这是工程验收，不是搜索性能结论。
+
+【4. 采集搜索数据】
+
+为了训练真实检测器，采集：
+
+    Face 组:   255 张 PNG，10 段视频
+    Random 组: 305 张 PNG，10 段视频
+    总计:      560 张 128×128 RGB PNG
+
+- Policy frame：VPT 观测到的 128×128 RGB 画面，不是视频截图。
+- Manifest：每张图片对应的 seed、step、路径记录。
+- Contact sheet：把多张图拼接成预览图，方便人工检查。
+- Face 组：出生面对目标，正样本多。
+- Random 组：完整 360° 随机，负样本多，适合作搜索背景。
+
+
+============================================================
+五、检测器阶段：从现成模型到微调
+============================================================
+
+【1. 为什么先用现成模型】
+
+一开始考虑：
+
+    能不能直接用第三方已经训练好的 YOLO26 Nano，跳过人工标注和训练？
+
+候选模型是 mob-radar：
+
+- YOLO（You Only Look Once）：单阶段目标检测模型家族。
+- YOLO26 Nano：轻量级 YOLO 版本，适合小图和低延迟推理。
+- 第三方权重 mob_radar_best.pt：
+  - 5 类：creeper、skeleton、spider、zombie、enderman；
+  - 约 2.5M 参数，5.9 GFLOPs；
+  - 文件大小 5,432,709 字节。
+- 权重 / checkpoint：训练好的模型参数文件。
+- best.pt：训练过程中验证集表现最好的权重。
+- last.pt：最后一个 epoch 的权重。
+- SHA256：文件校验哈希，用来确认模型没被换掉。
+- Domain shift（领域偏移）：第三方模型训练分布和 MineCombat 的 128×128
+  画面不同，导致直接推理效果下降。
+
+【2. 零微调验证】
+
+用现有 mob_radar_best.pt 在 80 张审核集上测试：
+
+    Imgsz: 320
+    Conf:  0.25 生成候选框，实际控制器阈值 0.5
+
+解释：
+
+- imgsz：模型输入尺寸，128 原图会被 resize/letterbox 到 320。
+- conf：检测置信度阈值。
+- Bounding box：框住目标的矩形。
+- Frame Recall（帧级召回）：有 Zombie 的图片中，模型至少给出一个 Zombie
+  框的比例。
+- FPR（False Positive Rate，误报率）：无 Zombie 的图片中，模型错误
+  报出 Zombie 的比例。
+- False positive / false negative：误报 / 漏检。
+- IoU（Intersection over Union）：预测框和真值框的重叠比例。
+- Precision：模型报出的目标中有多少是真的。
+- Recall：真实目标中有多少被检出。
+- mAP：mean Average Precision，目标检测常用综合指标。
+- mAP50：IoU 阈值 0.5 下的 mAP。
+- mAP50-95：IoU 从 0.5 到 0.95、每 0.05 计算一次后取平均，要求框更精确。
+- Correct localization：人工检查预测框位置是否合理。
+
+零微调结果：
+
+    Frame Recall: 56.4%（22/39）
+    FPR:          0%（0/41）
+
+结论：
+
+- 模型能加载，zombie 类别存在；
+- MineCombat 的 UltralyticsBoxPredictor 和 RGBTargetDetector 能调用；
+- 但 56.4% 召回太低，属于“情况 B：能识别，但漏检多，需要微调”。
+
+【3. 数据标注：为什么不能只标几张训练图】
+
+要做最终 Precision / mAP，必须满足：
+
+- 训练/验证集要有真实 Bounding Box；
+- 独立测试集也要有真实 Bounding Box；
+- 没有框的负样本要有空标签。
+
+标注和实验设计里的术语：
+
+- CVAT：在线图像标注工具。
+- Project：项目，定义标签。
+- Task：一批图片。
+- Job：实际分配给一个标注人员的页面。
+- Shape（矩形框）：一帧一个独立框。
+- Track（轨迹）：跨帧关联并插值，适合视频，不适合图片任务。
+- YOLO label format：
+    0 center_x center_y width height
+  坐标归一化到 [0, 1]。
+- Empty label（空标签）：负样本的 .txt 为空。
+- Train / Val / Test：
+  Train：训练；
+  Val：调参和早停；
+  Test：只看一次，不参与训练/调参。
+- Episode split（按局划分）：同一局的所有帧不能同时进 Train 和 Test，
+  否则数据泄漏。
+- Leakage（数据泄漏）：训练集和测试集共享信息，导致虚高。
+- Test freeze（测试集冻结）：测试标注完成后不再修改。
+- Pilot（试点）：小规模验证方向。
+- Independent test（独立测试集）：完全没参与训练/调参的新 Episode。
+
+我们最终完成：
+
+    Train/Val: 40 张
+      27 正样本 / 13 负样本
+      Train: 32 张（23 正 / 9 负）
+      Val:    8 张（4 正 / 4 负）
+
+    Test: 40 张
+      24 正 / 16 负
+
+Test 集的 24 正 / 16 负与最初计划的 20/20 不完全一样，因为 Random 里有
+4 张画面边缘能看到 Zombie，标注时按真实可见目标标为正样本。
+Test 标签 SHA256：
+
+    1deb727ce49b36bb11b3d809314ac869791bed67c192526a821b93bf69e063a7
+
+【4. 微调 v1】
+
+使用 mob_radar_best.pt 初始化，训练单类别 zombie：
+
+    Epochs: 20
+    Imgsz:  320
+    Batch:  8
+    Seed:   42
+    GPU:    RTX 4090 D
+
+关键概念：
+
+- Detection head（检测头）：目标检测模型的最后几层，输出类别和框。
+- 原始模型是 5 类，现在要做 1 类，所以需要把 5 类检测头改成单类别头。
+- Ultralytics 的迁移日志：
+    Remapped 1/1 cls head rows from pretrained weights by class name
+    Transferred 708/708 items
+  说明它按类别名把旧 zombie 类头映射到新单类别头，并迁移了 708/708
+  个权重项。
+- Overfitting（过拟合）：训练集表现好、验证集变差。
+- Validation：训练中通过 Val 集选择 best.pt。
+
+微调模型：
+
+    /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/training/finetune_20ep/weights/best.pt
+
+SHA256：
+
+    23cdd80a89e7a4d33e217dea315833212af1dbb80c66d294f50449b13eb82b37
+
+【5. 独立 Test 最终结果】
+
+    指标                    原始 Mob Radar    微调 v1
+    -------------------------------------------------
+    Precision               0.802             0.947
+    mAP50                   0.644             0.809
+    mAP50-95                0.347             0.341
+    图像级 Frame Recall     12.5%             75.0%
+    图像级 FPR              0%                0%
+
+分组：
+
+    Face 图像级召回:
+      15.0% → 85.0%
+
+    Random 边缘正样本召回:
+      0.0% → 25.0%
+
+Fine-tuned 仍漏检 6 张：
+
+    face:
+      seed_6000_step_00060
+      seed_6002_step_00080
+      seed_6002_step_00090
+
+    random:
+      seed_7001_step_00030
+      seed_7001_step_00040
+      seed_7001_step_00060
+
+这里的心路变化很重要：
+
+    检测器指标变好，不等于 360° 搜索问题已经解决。
+    微调显著改善了 Face，但 Random 边缘目标仍然弱；mAP50-95 基本持平。
+    所以下一步必须做真实闭环 smoke，而不是直接宣布 Stage-1b 通过。
+
+
+============================================================
+六、Harness：为什么做了 HH1/HH2 但又冻结
+============================================================
+
+【Harness 是什么】
+
+在 Flat PPO 之外，还有一个 Harness 扩展方向：
+
+    RGB
+     ↓
+    视觉特征
+     ↓
+    高层战术策略
+     ↓
+    Tactical Condition（战术条件）
+     ↓
+    Conditioned VPT（条件化 VPT）
+     ↓
+    低层动作
+
+术语：
+
+- Flat policy（扁平策略）：直接从观测到动作，不显式分高层/低层。
+- Hierarchical policy（分层策略）：高层选择目标/战术，低层执行动作。
+- Low-level policy（低层策略）：真正输出键鼠动作的 VPT。
+- High-level policy（高层策略）：输出战术条件，不直接输出键鼠。
+- Tactical condition：例如接近、保持距离、寻找攻击机会等离散/连续条件。
+- Conditioned VPT（HH1）：把战术条件注入 VPT 网络，影响动作分布。
+- High-level PPO（HH2）：用 PPO 学习高层什么时候选什么战术。
+- Decision Gate：决定保持当前战术还是更新战术的机制。
+- Risk Predictor：预测未来掉血/死亡风险。
+- Runtime：协调特征、风险、战术、低层策略的执行层。
+- External Advisor / Jev：可选的外部建议器，不直接发键盘鼠标动作。
+- HH0：接口和 runtime。
+- HH1：条件化 VPT。
+- HH2：高层战术 PPO。
+- HH3：风险感知 Harness。
+- HH4：外部顾问。
+
+【Harness 当前状态】
+
+- HH1 做了 10k 工程验证；
+- HH2 做了 L1/targeted L2 数据流验证；
+- 但没有行为效果结论；
+- 因为 Stage-1b 通过前，不应该让 Harness 抢跑；
+- Flat VPT + PPO 仍然是对照组，不能被 Harness 替代。
+
+这就是“两条线其实是一条线”的含义：
+
+    Flat PPO 是对照组 / 主基线
+    Harness 是建立在强 flat 策略之上的扩展
+
+
+============================================================
+七、我们现在真正处在什么位置
+============================================================
+
+【已完成】
+
+    M0 环境
+    M1 僵尸竞技场
+    M2 基线和指标
+    Stage-1a 可见战斗
+    Closed-loop Search 工程验收
+    560 张搜索数据
+    CVAT Train/Val 标注
+    CVAT 独立 Test 标注
+    Mob Radar 零微调验证
+    微调 v1
+    独立 Test 指标对比
+
+【尚未完成】
+
+    真实微调检测器驱动的 360° 闭环 smoke
+    Stage-1b 正式 360° gate
+    HH1/HH2 行为训练
+    RQ2 骷髅迁移
+    RQ3 末影龙 / Harness 长程
+
+【下一步实验】
+
+用：
+
+    2M Flat PPO checkpoint
+    + fine-tuned zombie detector best.pt
+    + ClosedLoopSearchController
+    + VisualSearchPolicy
+    + configs/env/zombie_stage1.yaml
+
+做 5 局中小规模 closed-loop smoke。
+
+这里：
+
+- Smoke test（冒烟测试）：小规模确认系统能跑通，不是性能结论；
+- Gate（门禁）：正式通过条件，必须用 3×50；
+- 3×50：3 次独立评估 × 50 seed，用于最终 gate；
+- Oracle（神谕）：如果后续需要，用模拟器真值方向作为诊断上界，
+  区分“检测问题”还是“控制问题”；
+- Control（对照组）：Flat 2M；
+- Treatment（处理组）：接入检测器/Harness 的版本。
+
+如果 smoke 通过，再考虑 3×50 的 Stage-1b 评估；如果 smoke 失败，
+先用诊断实验分清：
+
+    检测不到 → 补边缘/遮挡数据，做 detector v2
+    检测到但转不过去 → 改控制器/阈值/yaw
+    进入 COMBAT 但打不过 → 比较 1M/2M 或检查战斗策略
+    频繁误报/切换 → 调 confidence、grace、重复框处理
+
+
+============================================================
+八、一句话总结心路历程
+============================================================
+
+    最初：
+      想用 VPT + PPO 从僵尸一路打到末影龙。
+
+    中期发现：
+      100K/1M/2M 后，可见战斗越来越强，
+      但随机 360° 一直弱；
+      face 课程、scan-at-reset 都不能解决；
+      真正瓶颈是搜索和视觉感知，不是继续堆 PPO。
+
+    于是转向：
+      建 Closed-loop Search 工程；
+      标数据、训 Zombie 检测器；
+      从现成 Mob Radar 零微调 → 少量标注微调 → 独立 Test；
+      发现检测器 Face 提升明显，但 Random 边缘目标仍弱。
+
+    现在：
+      工程链路、数据、微调、独立检测器评估都已完成；
+      下一步不是继续训练 VPT/HH，
+      而是用微调检测器 + 2M VPT 做小规模真实闭环 smoke，
+      确认感知/控制/战斗三者能否协同。
