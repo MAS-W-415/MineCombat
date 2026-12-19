@@ -1,0 +1,390 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/u2024210916/MineCombat/src/minecombat/policies/vpt.py:45: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(checkpoint, map_location="cpu")
+INFO: Starting Minecraft process with device: cpu
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:31] [Render thread/WARN]: ERROR : Couldn't load Narrator library : Unable to load library 'fliteWrapper': Can't obtain InputStream for linux-x86-64/libfliteWrapper.so
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:31] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: null
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:32] [Worker-Main-11/ERROR]: Using missing texture, unable to load minecraft:optifine/ctm/default/empty.png : java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:33] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.lang.IllegalStateException: Failed to open OpenAL device
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:33] [Render thread/WARN]: [OptiFine] Missing CTM sprite: minecraft:optifine/ctm/default/empty
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:38] [Render thread/WARN]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:38] [Render thread/WARN]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:38] [Render thread/WARN]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:38] [Render thread/WARN]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:53:38] [Render thread/WARN]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:54:05] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:55:14] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:56:18] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:57:47] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[04:58:50] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:00:12] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:01:37] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:02:15] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:02:59] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:04:08] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:04:39] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:03] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Activator Rail'/8177, l='ServerLevel[mcpworldd61f7a212330]', x=5783.22, y=27.11, z=-5809.29]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Redstone Dust'/8181, l='ServerLevel[mcpworldd61f7a212330]', x=5783.75, y=27.02, z=-5809.19]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Activator Rail'/8178, l='ServerLevel[mcpworldd61f7a212330]', x=5783.66, y=27.45, z=-5809.27]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Redstone Dust'/8182, l='ServerLevel[mcpworldd61f7a212330]', x=5783.27, y=27.23, z=-5809.41]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Rail'/8180, l='ServerLevel[mcpworldd61f7a212330]', x=5783.69, y=27.19, z=-5809.36]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/8188, l='ServerLevel[mcpworldd61f7a212330]', x=5783.42, y=27.44, z=-5809.76]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Name Tag'/8187, l='ServerLevel[mcpworldd61f7a212330]', x=5783.49, y=27.26, z=-5809.67]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Redstone Dust'/8184, l='ServerLevel[mcpworldd61f7a212330]', x=5783.58, y=27.09, z=-5809.84]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Iron Ingot'/8183, l='ServerLevel[mcpworldd61f7a212330]', x=5783.40, y=27.02, z=-5809.41]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Bread'/8192, l='ServerLevel[mcpworldd61f7a212330]', x=5783.64, y=27.41, z=-5809.73]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Iron Ingot'/8193, l='ServerLevel[mcpworldd61f7a212330]', x=5783.36, y=27.26, z=-5809.59]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/8194, l='ServerLevel[mcpworldd61f7a212330]', x=5783.62, y=27.37, z=-5809.22]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Iron Ingot'/8191, l='ServerLevel[mcpworldd61f7a212330]', x=5783.14, y=27.40, z=-5809.23]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Redstone Dust'/8190, l='ServerLevel[mcpworldd61f7a212330]', x=5783.76, y=27.40, z=-5809.38]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/8189, l='ServerLevel[mcpworldd61f7a212330]', x=5783.39, y=27.49, z=-5809.14]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Redstone Dust'/8185, l='ServerLevel[mcpworldd61f7a212330]', x=5783.55, y=27.45, z=-5809.42]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Iron Ingot'/8186, l='ServerLevel[mcpworldd61f7a212330]', x=5783.58, y=27.31, z=-5809.26]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:05:23] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Rail'/8179, l='ServerLevel[mcpworldd61f7a212330]', x=5783.25, y=27.08, z=-5809.35]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Melon Seeds'/11279, l='ServerLevel[mcpworldd61f7a212330]', x=98.65, y=13.07, z=-2587.72]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Rail'/11280, l='ServerLevel[mcpworldd61f7a212330]', x=98.47, y=13.51, z=-2587.34]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Melon Seeds'/11278, l='ServerLevel[mcpworldd61f7a212330]', x=98.65, y=13.15, z=-2587.69]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11277, l='ServerLevel[mcpworldd61f7a212330]', x=98.85, y=13.53, z=-2587.19]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Melon Seeds'/11281, l='ServerLevel[mcpworldd61f7a212330]', x=98.48, y=13.27, z=-2587.46]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11282, l='ServerLevel[mcpworldd61f7a212330]', x=98.23, y=13.48, z=-2587.69]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11275, l='ServerLevel[mcpworldd61f7a212330]', x=98.68, y=13.40, z=-2587.37]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11283, l='ServerLevel[mcpworldd61f7a212330]', x=98.42, y=13.14, z=-2587.20]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Rail'/11272, l='ServerLevel[mcpworldd61f7a212330]', x=98.32, y=13.28, z=-2587.63]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11273, l='ServerLevel[mcpworldd61f7a212330]', x=98.28, y=13.15, z=-2587.36]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Coal'/11285, l='ServerLevel[mcpworldd61f7a212330]', x=98.19, y=13.72, z=-2587.37]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11284, l='ServerLevel[mcpworldd61f7a212330]', x=98.39, y=13.55, z=-2587.40]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11268, l='ServerLevel[mcpworldd61f7a212330]', x=98.84, y=13.33, z=-2587.42]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11276, l='ServerLevel[mcpworldd61f7a212330]', x=98.50, y=13.12, z=-2587.46]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11267, l='ServerLevel[mcpworldd61f7a212330]', x=98.51, y=13.31, z=-2587.43]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11259, l='ServerLevel[mcpworldd61f7a212330]', x=104.69, y=13.40, z=-2583.20]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11265, l='ServerLevel[mcpworldd61f7a212330]', x=98.68, y=13.46, z=-2587.25]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Torch'/11257, l='ServerLevel[mcpworldd61f7a212330]', x=104.52, y=13.19, z=-2583.74]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Lapis Lazuli'/11258, l='ServerLevel[mcpworldd61f7a212330]', x=104.53, y=13.04, z=-2583.32]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Coal'/11274, l='ServerLevel[mcpworldd61f7a212330]', x=98.58, y=13.46, z=-2587.42]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Name Tag'/11266, l='ServerLevel[mcpworldd61f7a212330]', x=98.29, y=13.54, z=-2587.42]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11253, l='ServerLevel[mcpworldd61f7a212330]', x=104.60, y=13.51, z=-2583.67]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11251, l='ServerLevel[mcpworldd61f7a212330]', x=104.22, y=13.46, z=-2583.61]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Torch'/11256, l='ServerLevel[mcpworldd61f7a212330]', x=104.30, y=13.39, z=-2583.69]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Torch'/11260, l='ServerLevel[mcpworldd61f7a212330]', x=104.35, y=13.68, z=-2583.23]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11252, l='ServerLevel[mcpworldd61f7a212330]', x=104.22, y=13.67, z=-2583.73]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Torch'/11263, l='ServerLevel[mcpworldd61f7a212330]', x=104.18, y=13.31, z=-2583.69]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Lapis Lazuli'/11262, l='ServerLevel[mcpworldd61f7a212330]', x=104.55, y=13.62, z=-2583.21]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Lapis Lazuli'/11264, l='ServerLevel[mcpworldd61f7a212330]', x=104.57, y=13.08, z=-2583.77]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Rail'/11269, l='ServerLevel[mcpworldd61f7a212330]', x=98.18, y=13.44, z=-2587.27]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11261, l='ServerLevel[mcpworldd61f7a212330]', x=104.25, y=13.04, z=-2583.31]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Golden Apple'/11255, l='ServerLevel[mcpworldd61f7a212330]', x=104.48, y=13.15, z=-2583.14]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Coal'/11271, l='ServerLevel[mcpworldd61f7a212330]', x=98.76, y=13.11, z=-2587.26]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11270, l='ServerLevel[mcpworldd61f7a212330]', x=98.70, y=13.63, z=-2587.20]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Powered Rail'/11286, l='ServerLevel[mcpworldd61f7a212330]', x=98.83, y=13.19, z=-2587.47]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:26] [Render thread/WARN]: Fetching packet for removed entity ItemEntity['Pumpkin Seeds'/11254, l='ServerLevel[mcpworldd61f7a212330]', x=104.30, y=13.56, z=-2583.70]
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:08:48] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:09:29] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:09:58] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:10:18] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:11:01] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+WARNING:minestudio.simulator.minerl.env.malmo.instance.07e925:[05:11:23] [Render thread/WARN]: Failed to load texture: minecraft:optifine/ctm/default/empty.png
+ERROR:minestudio.simulator.minerl.env.malmo.instance.07e925:java.io.FileNotFoundException: minecraft:optifine/ctm/default/empty.png
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+ArenaResetCallback()
+CommandsCallback(commands=['/give @p minecraft:stone_sword 1'])
+RandomZombieSpawnCallback()
+CombatRewardCallback()
+CombatEpisodeCallback()
+{
+  "combat": {
+    "episodes": 50,
+    "win_rate": 0.66,
+    "death_rate": 0.34,
+    "timeout_rate": 0.0,
+    "external_done_rate": 0.0,
+    "eval_limit_rate": 0.0,
+    "stuck_rate": 0.0,
+    "mean_hp_lost": 13.32,
+    "mean_damage_taken": 13.32,
+    "mean_hp_lost_on_win": 10.909090909090908,
+    "mean_time_to_kill": 258.2121212121212,
+    "mean_steps": 267.18,
+    "mean_reward": 5.359420000000006,
+    "damage_ratio": 1.2692192192192187
+  },
+  "search": {
+    "episodes": 50,
+    "model_detection_episode_rate": 1.0,
+    "mean_first_detection_step": 24.12,
+    "search_step_rate": 0.23160416198817277,
+    "align_step_rate": 0.09222247174189685,
+    "combat_step_rate": 0.6761733662699304,
+    "total_reacquisitions": 679
+  }
+}
+Saved evaluation: /eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/closed_loop_stage1b_3x50/r2/20261219_051147_eval_visual_search

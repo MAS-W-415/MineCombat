@@ -168,9 +168,11 @@ The next decision should be based on whether the closed-loop search can tolerate
 the remaining edge-positive misses. A small closed-loop smoke is reasonable, but
 do not claim a full 360° performance improvement yet.
 
-A 5-episode closed-loop smoke was subsequently run; see
-`docs/closed-loop-search-smoke-v1.md`. It produced 3/5 wins, 100% detection
-coverage, mean first detection 23.4 steps, and high reacquisition churn (102
-total), so the next step is a larger triage run, not a final gate claim.
+A 5-episode closed-loop smoke, a 20-seed triage, and a formal 3×50 evaluation
+were subsequently run. The formal 3×50 gave 64.7% mean win (range 64–66%),
+35.3% death, 0% timeout/stuck, 100% detection episode rate, and high
+reacquisition churn (~13.45/episode). See `docs/closed-loop-stage1b-3x50.md`.
+This meets the closed-loop Stage-1b ≥50% win-rate gate; the pure Flat PPO
+random baseline remains 10%.
 
 No VPT, HH1, HH2, or large 360° PPO evaluation was run in this fine-tune step.

@@ -1,0 +1,9 @@
+{
+  "episodes": 50,
+  "model_detection_episode_rate": 1.0,
+  "mean_first_detection_step": 23.58,
+  "search_step_rate": 0.23139013452914797,
+  "align_step_rate": 0.09476831091180866,
+  "combat_step_rate": 0.6738415545590434,
+  "total_reacquisitions": 691
+}

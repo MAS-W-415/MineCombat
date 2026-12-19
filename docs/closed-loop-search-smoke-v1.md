@@ -123,4 +123,7 @@ Inspect reacquisition behavior and whether the remaining edge-target misses
 affect long episodes. Do not report a 360° win-rate improvement from this
 5-episode smoke.
 
+Follow-up: the 20-seed triage and formal 3×50 were completed; see
+`docs/closed-loop-triage-20ep.md` and `docs/closed-loop-stage1b-3x50.md`.
+
 No VPT/HH training was performed. No large 360° PPO evaluation was run.
