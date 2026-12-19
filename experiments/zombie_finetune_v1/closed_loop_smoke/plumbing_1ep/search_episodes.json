@@ -1,0 +1,15 @@
+[
+  {
+    "seed": 8000,
+    "outcome": "eval_limit",
+    "win": false,
+    "steps": 100,
+    "search_steps": 14,
+    "align_steps": 11,
+    "combat_steps": 75,
+    "detected_steps": 69,
+    "first_detection_step": 13,
+    "first_combat_step": 14,
+    "reacquisitions": 13
+  }
+]

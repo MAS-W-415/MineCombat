@@ -1,0 +1,67 @@
+[
+  {
+    "seed": 8000,
+    "outcome": "success",
+    "win": true,
+    "steps": 311,
+    "search_steps": 40,
+    "align_steps": 51,
+    "combat_steps": 220,
+    "detected_steps": 224,
+    "first_detection_step": 13,
+    "first_combat_step": 14,
+    "reacquisitions": 28
+  },
+  {
+    "seed": 8001,
+    "outcome": "success",
+    "win": true,
+    "steps": 337,
+    "search_steps": 74,
+    "align_steps": 37,
+    "combat_steps": 226,
+    "detected_steps": 227,
+    "first_detection_step": 28,
+    "first_combat_step": 28,
+    "reacquisitions": 24
+  },
+  {
+    "seed": 8002,
+    "outcome": "death",
+    "win": false,
+    "steps": 304,
+    "search_steps": 109,
+    "align_steps": 35,
+    "combat_steps": 160,
+    "detected_steps": 169,
+    "first_detection_step": 27,
+    "first_combat_step": 35,
+    "reacquisitions": 16
+  },
+  {
+    "seed": 8003,
+    "outcome": "success",
+    "win": true,
+    "steps": 269,
+    "search_steps": 100,
+    "align_steps": 27,
+    "combat_steps": 142,
+    "detected_steps": 153,
+    "first_detection_step": 28,
+    "first_combat_step": 36,
+    "reacquisitions": 10
+  },
+  {
+    "seed": 8004,
+    "outcome": "death",
+    "win": false,
+    "steps": 319,
+    "search_steps": 64,
+    "align_steps": 27,
+    "combat_steps": 228,
+    "detected_steps": 218,
+    "first_detection_step": 21,
+    "first_combat_step": 23,
+    "reacquisitions": 24
+  }
+]

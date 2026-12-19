@@ -90,6 +90,7 @@ training.
 | Zombie detector annotation | first Train/Val batch complete: 40 images, 27 positives, 13 negatives; Train 32 / Val 8 by episode; Test task created |
 | Mob Radar fine-tune v1 | 20 epochs; independent test mAP50 0.809 vs 0.644; frame recall 75.0% vs 12.5%; FPR 0% |
 | Independent detector test | `test_40` frozen: 40 images, 24 positive / 16 negative; Face recall 85%, random edge-positive recall 25% |
+| Closed-loop search smoke | 5-episode fine-tuned detector + 2M VPT smoke: 3/5 wins, 100% detection, 23.4 first-detection mean; not a gate |
 | HH1 conditioned VPT | 10k engineering validation; tactics weak, 0% win |
 | HH2 high-level PPO | L1 and targeted L2 data flow validated; multi-update stability and L3 pending |
 | RQ2/RQ3 | not started |
@@ -111,8 +112,11 @@ training.
    independent test. `test_40` is annotated and frozen (40 images,
    24 positive / 16 negative). Independent test result: mAP50 improved from
    0.644 to 0.809, frame recall from 12.5% to 75.0%, FPR 0%; Face recall is 85%,
-   but random edge-positive recall is only 25%. Decide whether this is
-   sufficient for a small closed-loop smoke; do not claim full 360° performance.
+   but random edge-positive recall is only 25%. A 5-episode closed-loop smoke
+   with 2M VPT + fine-tuned detector completed: 3/5 wins, 100% detection,
+   mean first detection 23.4 steps, 102 total reacquisitions; no crash/timeout.
+   Run a larger 20-seed triage and inspect reacquisition/flicker before the
+   formal 3×50 Stage-1b gate. Do not claim full 360° performance from 5 episodes.
 3. Ask the team to accept the Stage-1a/1b split. If accepted, initialize HH1
    from the 2M visible-combat checkpoint and keep HH2 behavioral work gated on
    Stage-1b.

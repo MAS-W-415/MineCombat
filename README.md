@@ -43,6 +43,7 @@ Key results:
 - [Mob Radar zero-shot detector](docs/m3-mob-radar-zeroshot.md): third-party YOLO26 Nano loads and integrates, but only 56.4% frame recall at `imgsz=320` (0% false positives); case B, fine-tuning needed.
 - [Zombie detector annotation status](docs/annotation-status.md): first Train/Val batch complete — 40 images, 27 positive boxes, 13 negatives, split by episode into 32 train / 8 val; independent Test task created.
 - [Mob Radar fine-tune v1](docs/mob-radar-finetune-v1.md): 20-epoch single-class fine-tune; independent test mAP50 0.809 vs 0.644, frame recall 75.0% vs 12.5%, FPR 0%; Face recall 85%, random edge-positive recall 25%.
+- [Closed-loop smoke v1](docs/closed-loop-search-smoke-v1.md): 2M VPT + fine-tuned detector, 5 random 360° episodes — 3/5 wins, 100% detection, mean first detection 23.4 steps, no crash/timeout; not a gate.
 - [HH1/HH2 4090D validation](docs/hh1-4090d-validation.md): engineering chain validated on a 24 GB GPU; no behavioral-effectiveness claim.
 - [1M runbook](docs/1m-run.md) and [4090D handoff](docs/1m-4090d-handoff.md): exact commands and preflight for the next host.
 
