@@ -71,5 +71,33 @@ Random edge-positive recall: 0% -> 25%
 High reacquisition count still needs analysis before the formal gate.
 Artifacts: `closed_loop_smoke/`.
 
-See `docs/mob-radar-finetune-v1.md`, `docs/closed-loop-search-smoke-v1.md`, and
-`docs/annotation-status.md`.
+## Closed-loop triage and Stage-1b 3×50
+
+20-seed triage (9000–9019): 12/20 wins (60%), 100% detection, 0 timeout/stuck.
+Formal 3×50 (three runs, seeds 0–49 each):
+
+```text
+r1: 32/50 (64%)
+r2: 33/50 (66%)
+r3: 32/50 (64%)
+Mean: 97/150 (64.7%, range 64–66%)
+Death: 35.3%
+Timeout/stuck: 0%
+Detection episode rate: 100%
+Mean first detection: 23.11 steps
+Search/Align/Combat: 23.0% / 9.3% / 67.7%
+Mean HP lost: 13.48
+Damage ratio: 1.269
+Reacquisitions: 672.3/run (~13.45/episode)
+```
+
+The closed-loop Stage-1b ≥50% win-rate gate is met with fine-tuned detector +
+2M VPT. Pure Flat PPO random remains 10%. High reacquisition churn still needs
+inspection.
+
+Artifacts: `closed_loop_triage_20ep/`, `closed_loop_stage1b_3x50/`.
+
+See `docs/mob-radar-finetune-v1.md`,
+`docs/closed-loop-search-smoke-v1.md`,
+`docs/closed-loop-triage-20ep.md`,
+`docs/closed-loop-stage1b-3x50.md`, and `docs/annotation-status.md`.

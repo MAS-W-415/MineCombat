@@ -198,18 +198,51 @@ directly comparable to the 2M 3×50 random baseline (10%).
 
 See `docs/closed-loop-search-smoke-v1.md` for the full report.
 
+## Closed-loop triage and Stage-1b 3×50
+
+After the smoke, a 20-seed triage (seeds 9000–9019) gave 12/20 wins (60%),
+with 100% detection and no timeout/stuck. The formal Stage-1b 3×50 then ran
+three independent 50-seed evaluations (seeds 0–49 each):
+
+```text
+r1: 32/50 (64%)
+r2: 33/50 (66%)
+r3: 32/50 (64%)
+Mean: 97/150 = 64.7% (range 64–66%)
+
+Death: 35.3% (range 34–36%)
+Timeout: 0%
+Stuck: 0%
+Detection episode rate: 100%
+Mean first detection: 23.11 steps
+Search / Align / Combat: 23.0% / 9.3% / 67.7%
+Mean HP lost: 13.48
+Damage ratio: 1.269
+Reacquisitions: 672.3/run (about 13.45/episode)
+```
+
+Compared with the 2M Flat PPO random baseline (10% win, 56% death, 14.93 HP
+lost), the closed-loop system meets the Stage-1b ≥50% win-rate gate. This gain
+comes from the detector + search controller wrapper; pure Flat PPO random still
+remains at 10%.
+
+The high reacquisition churn is still unresolved. No video was recorded in this
+3×50 run.
+
 ## Not done yet
 
-- No 20-seed triage or 3×50 Stage-1b gate has been run with the fine-tuned
-  detector.
 - Reacquisition behavior has not been diagnosed.
-- The remaining random/edge misses may need additional data or detector v2.
+- No video-level review of the 3×50 runs.
+- Team sign-off on the Stage-1a/1b split and gate record is pending.
+- HH1/HH2 behavior training and RQ2 skeleton transfer remain gated on that
+  decision.
 
 ## Next
 
-1. Run a larger 20-seed triage (or 3×50 if triage is clean).
+1. Team sign-off on Stage-1b gate and Stage-1a/1b split.
 2. Inspect reacquisition/flicker behavior and edge-positive misses.
-3. Do not report a full 360° win-rate improvement from the 5-episode smoke.
+3. Decide between resuming HH1/HH2 behavior work or moving to skeleton/RQ2.
+4. Do not treat the pure flat PPO random baseline as solved.
 
 See `docs/cvat-annotation-guide.md` for the annotation procedure and
 `docs/m3-mob-radar-zeroshot.md` for the zero-shot baseline.

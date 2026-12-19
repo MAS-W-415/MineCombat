@@ -1,0 +1,15 @@
+{
+  "combat_checkpoint": "/eaas/default/groups/mine_/home/share/minecombat_results/flat_2m_mixed_angle30_4090d/checkpoints/20/model.ckpt",
+  "detector_checkpoint": "/eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/training/finetune_20ep/weights/best.pt",
+  "model": "CraftJarvis/MineStudio_VPT.foundation_model_1x",
+  "config": "/home/u2024210916/MineCombat/configs/env/zombie_stage1.yaml",
+  "episodes": 20,
+  "seed_start": 9000,
+  "max_steps": 600,
+  "device": "cuda",
+  "detector_device": "0",
+  "imgsz": 320,
+  "yaw_sign": 1,
+  "output_dir": "/eaas/default/groups/mine_/home/share/minecombat_results/zombie_finetune_v1/closed_loop_triage_20ep",
+  "dry_run": false
+}

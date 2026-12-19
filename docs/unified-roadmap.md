@@ -84,13 +84,14 @@ training.
 | M1 zombie arena | complete |
 | M2 baselines | complete |
 | RQ1 flat PPO | in progress; 2M: 90% easy, 64% ±30°, 62% combined, 10% random |
-| Stage-1 gate | Stage-1a visible combat passed; Stage-1b 360° search open |
+| Stage-1 gate | Stage-1a visible combat passed; Stage-1b closed-loop search gate met (64.7% over 3×50) |
 | Closed-loop search engineering | camera calibration and 9-step VisualSearchPolicy integration accepted; 560-frame search dataset delivered; detector fine-tune v1 complete |
 | Mob Radar zero-shot detector | YOLO26 Nano loads and integrates; 56.4% frame recall, 0% false positives on 80-image audit; case B, fine-tune needed |
 | Zombie detector annotation | first Train/Val batch complete: 40 images, 27 positives, 13 negatives; Train 32 / Val 8 by episode; Test task created |
 | Mob Radar fine-tune v1 | 20 epochs; independent test mAP50 0.809 vs 0.644; frame recall 75.0% vs 12.5%; FPR 0% |
 | Independent detector test | `test_40` frozen: 40 images, 24 positive / 16 negative; Face recall 85%, random edge-positive recall 25% |
 | Closed-loop search smoke | 5-episode fine-tuned detector + 2M VPT smoke: 3/5 wins, 100% detection, 23.4 first-detection mean; not a gate |
+| Closed-loop Stage-1b 3×50 | 2M VPT + fine-tuned detector: 64.7% win (range 64–66%), 35.3% death, 0% timeout/stuck; gate met |
 | HH1 conditioned VPT | 10k engineering validation; tactics weak, 0% win |
 | HH2 high-level PPO | L1 and targeted L2 data flow validated; multi-update stability and L3 pending |
 | RQ2/RQ3 | not started |
@@ -115,11 +116,16 @@ training.
    but random edge-positive recall is only 25%. A 5-episode closed-loop smoke
    with 2M VPT + fine-tuned detector completed: 3/5 wins, 100% detection,
    mean first detection 23.4 steps, 102 total reacquisitions; no crash/timeout.
-   Run a larger 20-seed triage and inspect reacquisition/flicker before the
-   formal 3×50 Stage-1b gate. Do not claim full 360° performance from 5 episodes.
-3. Ask the team to accept the Stage-1a/1b split. If accepted, initialize HH1
-   from the 2M visible-combat checkpoint and keep HH2 behavioral work gated on
-   Stage-1b.
+   A 20-seed triage then gave 12/20 wins, and the formal Stage-1b 3×50 gave
+   64.7% mean win (range 64–66%), 35.3% death, 0% timeout/stuck. The closed-loop
+   Stage-1b gate is met with the fine-tuned detector; pure Flat PPO random
+   remains 10%. High reacquisition churn (~13.45/episode) should still be
+   inspected.
+3. With Stage-1b met, get team sign-off on the Stage-1a/1b split and gate
+   record. Then decide whether to resume HH1/HH2 behavior experiments
+   (initializing HH1 from the 2M visible-combat checkpoint) or continue the
+   curriculum to skeleton/RQ2. Do not treat the flat PPO random baseline as
+   solved by this result.
 4. Keep 3×50 evaluation for all gate claims; 20-seed runs are triage only.
 
 ## Non-goals

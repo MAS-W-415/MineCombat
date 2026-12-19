@@ -1,0 +1,247 @@
+{
+  "runs": {
+    "r1": {
+      "metrics": {
+        "episodes": 50,
+        "win_rate": 0.64,
+        "death_rate": 0.36,
+        "timeout_rate": 0.0,
+        "external_done_rate": 0.0,
+        "eval_limit_rate": 0.0,
+        "stuck_rate": 0.0,
+        "mean_hp_lost": 13.5,
+        "mean_damage_taken": 13.5,
+        "mean_hp_lost_on_win": 10.96875,
+        "mean_time_to_kill": 249.5625,
+        "mean_steps": 267.6,
+        "mean_reward": 5.176000000000006,
+        "damage_ratio": 1.291555555555555
+      },
+      "search": {
+        "episodes": 50,
+        "model_detection_episode_rate": 1.0,
+        "mean_first_detection_step": 23.58,
+        "search_step_rate": 0.23139013452914797,
+        "align_step_rate": 0.09476831091180866,
+        "combat_step_rate": 0.6738415545590434,
+        "total_reacquisitions": 691
+      }
+    },
+    "r2": {
+      "metrics": {
+        "episodes": 50,
+        "win_rate": 0.66,
+        "death_rate": 0.34,
+        "timeout_rate": 0.0,
+        "external_done_rate": 0.0,
+        "eval_limit_rate": 0.0,
+        "stuck_rate": 0.0,
+        "mean_hp_lost": 13.32,
+        "mean_damage_taken": 13.32,
+        "mean_hp_lost_on_win": 10.909090909090908,
+        "mean_time_to_kill": 258.2121212121212,
+        "mean_steps": 267.18,
+        "mean_reward": 5.359420000000006,
+        "damage_ratio": 1.2692192192192187
+      },
+      "search": {
+        "episodes": 50,
+        "model_detection_episode_rate": 1.0,
+        "mean_first_detection_step": 24.12,
+        "search_step_rate": 0.23160416198817277,
+        "align_step_rate": 0.09222247174189685,
+        "combat_step_rate": 0.6761733662699304,
+        "total_reacquisitions": 679
+      }
+    },
+    "r3": {
+      "metrics": {
+        "episodes": 50,
+        "win_rate": 0.64,
+        "death_rate": 0.36,
+        "timeout_rate": 0.0,
+        "external_done_rate": 0.0,
+        "eval_limit_rate": 0.0,
+        "stuck_rate": 0.0,
+        "mean_hp_lost": 13.62,
+        "mean_damage_taken": 13.62,
+        "mean_hp_lost_on_win": 11.15625,
+        "mean_time_to_kill": 256.53125,
+        "mean_steps": 265.42,
+        "mean_reward": 5.106380000000007,
+        "damage_ratio": 1.2450807635829657
+      },
+      "search": {
+        "episodes": 50,
+        "model_detection_episode_rate": 1.0,
+        "mean_first_detection_step": 21.62,
+        "search_step_rate": 0.2269610428754427,
+        "align_step_rate": 0.09275864667319719,
+        "combat_step_rate": 0.6802803104513601,
+        "total_reacquisitions": 647
+      }
+    }
+  },
+  "aggregate": {
+    "win_rate": {
+      "mean": 0.6466666666666666,
+      "min": 0.64,
+      "max": 0.66,
+      "values": [
+        0.64,
+        0.66,
+        0.64
+      ]
+    },
+    "death_rate": {
+      "mean": 0.35333333333333333,
+      "min": 0.34,
+      "max": 0.36,
+      "values": [
+        0.36,
+        0.34,
+        0.36
+      ]
+    },
+    "timeout_rate": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stuck_rate": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mean_hp_lost": {
+      "mean": 13.479999999999999,
+      "min": 13.32,
+      "max": 13.62,
+      "values": [
+        13.5,
+        13.32,
+        13.62
+      ]
+    },
+    "mean_hp_lost_on_win": {
+      "mean": 11.011363636363635,
+      "min": 10.909090909090908,
+      "max": 11.15625,
+      "values": [
+        10.96875,
+        10.909090909090908,
+        11.15625
+      ]
+    },
+    "mean_time_to_kill": {
+      "mean": 254.76862373737376,
+      "min": 249.5625,
+      "max": 258.2121212121212,
+      "values": [
+        249.5625,
+        258.2121212121212,
+        256.53125
+      ]
+    },
+    "mean_steps": {
+      "mean": 266.73333333333335,
+      "min": 265.42,
+      "max": 267.6,
+      "values": [
+        267.6,
+        267.18,
+        265.42
+      ]
+    },
+    "mean_reward": {
+      "mean": 5.2139333333333395,
+      "min": 5.106380000000007,
+      "max": 5.359420000000006,
+      "values": [
+        5.176000000000006,
+        5.359420000000006,
+        5.106380000000007
+      ]
+    },
+    "damage_ratio": {
+      "mean": 1.268618512785913,
+      "min": 1.2450807635829657,
+      "max": 1.291555555555555,
+      "values": [
+        1.291555555555555,
+        1.2692192192192187,
+        1.2450807635829657
+      ]
+    },
+    "model_detection_episode_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "mean_first_detection_step": {
+      "mean": 23.10666666666667,
+      "min": 21.62,
+      "max": 24.12,
+      "values": [
+        23.58,
+        24.12,
+        21.62
+      ]
+    },
+    "search_step_rate": {
+      "mean": 0.22998511313092115,
+      "min": 0.2269610428754427,
+      "max": 0.23160416198817277,
+      "values": [
+        0.23139013452914797,
+        0.23160416198817277,
+        0.2269610428754427
+      ]
+    },
+    "align_step_rate": {
+      "mean": 0.09324980977563424,
+      "min": 0.09222247174189685,
+      "max": 0.09476831091180866,
+      "values": [
+        0.09476831091180866,
+        0.09222247174189685,
+        0.09275864667319719
+      ]
+    },
+    "combat_step_rate": {
+      "mean": 0.6767650770934446,
+      "min": 0.6738415545590434,
+      "max": 0.6802803104513601,
+      "values": [
+        0.6738415545590434,
+        0.6761733662699304,
+        0.6802803104513601
+      ]
+    },
+    "total_reacquisitions": {
+      "mean": 672.3333333333334,
+      "min": 647,
+      "max": 691,
+      "values": [
+        691,
+        679,
+        647
+      ]
+    }
+  }
+}

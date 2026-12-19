@@ -1,0 +1,16 @@
+{
+  "episodes": 50,
+  "win_rate": 0.66,
+  "death_rate": 0.34,
+  "timeout_rate": 0.0,
+  "external_done_rate": 0.0,
+  "eval_limit_rate": 0.0,
+  "stuck_rate": 0.0,
+  "mean_hp_lost": 13.32,
+  "mean_damage_taken": 13.32,
+  "mean_hp_lost_on_win": 10.909090909090908,
+  "mean_time_to_kill": 258.2121212121212,
+  "mean_steps": 267.18,
+  "mean_reward": 5.359420000000006,
+  "damage_ratio": 1.2692192192192187
+}

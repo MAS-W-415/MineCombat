@@ -42,6 +42,8 @@ HH1/HH2 已在 RTX 4090D 上完成工程验证；行为实验等团队确认拆�
 - [Zombie 检测标注状态](docs/annotation-status.md)：第一批 Train/Val 已完成——40 张图、27 个正样本框、13 个负样本；按 Episode 划分为 32 训练 / 8 验证；独立 Test Task 已创建。
 - [Mob Radar 微调 v1](docs/mob-radar-finetune-v1.md)：20 epochs 单类别微调；独立测试 mAP50 0.809 对 0.644，Frame Recall 75.0% 对 12.5%，误报 0%；Face 召回 85%，Random 边缘目标仅 25%。
 - [闭环搜索 smoke v1](docs/closed-loop-search-smoke-v1.md)：2M VPT + 微调检测器，5 局随机 360°——3/5 胜、检测覆盖率 100%、平均首次检测 23.4 步，无崩溃/超时；不是 gate。
+- [闭环搜索 triage](docs/closed-loop-triage-20ep.md)：20-seed triage——12/20 胜（60%），检测覆盖率 100%，0 超时。
+- [闭环搜索 Stage-1b 3×50](docs/closed-loop-stage1b-3x50.md)：正式 3×50 gate——64.7% 胜（范围 64–66%），35.3% 死亡，0 超时/卡死；微调检测器 + 2M VPT 达到 Stage-1b 闭环 gate。
 - [HH1/HH2 4090D 验证](docs/hh1-4090d-validation.md)：24 GB GPU 上完成工程链验证；不声称行为效果。
 - [1M 运行手册](docs/1m-run.md) 和 [4090D handoff](docs/1m-4090d-handoff.md)：下一台机器上的完整命令与前置检查。
 
