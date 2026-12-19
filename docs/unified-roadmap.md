@@ -92,6 +92,7 @@ training.
 | Independent detector test | `test_40` frozen: 40 images, 24 positive / 16 negative; Face recall 85%, random edge-positive recall 25% |
 | Closed-loop search smoke | 5-episode fine-tuned detector + 2M VPT smoke: 3/5 wins, 100% detection, 23.4 first-detection mean; not a gate |
 | Closed-loop Stage-1b 3×50 | 2M VPT + fine-tuned detector: 64.7% win (range 64–66%), 35.3% death, 0% timeout/stuck; gate met |
+| Showcase demo v1 | Local hardware-rendered native 60 FPS capture: 3 representative wins (1920×1080, 25.5 s) delivered to shared `demo_v1`; official stats unchanged |
 | HH1 conditioned VPT | 10k engineering validation; tactics weak, 0% win |
 | HH2 high-level PPO | L1 and targeted L2 data flow validated; multi-update stability and L3 pending |
 | RQ2/RQ3 | not started |
